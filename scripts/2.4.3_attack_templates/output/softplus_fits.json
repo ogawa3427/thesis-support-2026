@@ -1,0 +1,172 @@
+{
+  "極鈍": {
+    "p0": [
+      0.0,
+      0.0
+    ],
+    "p1": [
+      61.4,
+      24.1
+    ],
+    "p2": [
+      343.6,
+      36.17
+    ],
+    "sigma_ms": 9.7,
+    "manual_p0": [
+      0.0,
+      0.0
+    ],
+    "manual_p1": [
+      52.9,
+      23.31
+    ],
+    "manual_p2": [
+      336.5,
+      36.2
+    ],
+    "rmse": 1.584,
+    "rmse_linear": 1.65,
+    "rmse_manual_linear": 1.76,
+    "fit_t_lo_ms": -20.0,
+    "fit_t_hi_ms": 376.5,
+    "n_points": 126,
+    "manual_reviewed": true
+  },
+  "鈍": {
+    "p0": [
+      0.0,
+      0.0
+    ],
+    "p1": [
+      57.8,
+      19.67
+    ],
+    "p2": [
+      395.9,
+      29.25
+    ],
+    "sigma_ms": 9.5,
+    "manual_p0": [
+      0.0,
+      0.0
+    ],
+    "manual_p1": [
+      47.4,
+      19.16
+    ],
+    "manual_p2": [
+      384.1,
+      29.75
+    ],
+    "rmse": 1.498,
+    "rmse_linear": 1.542,
+    "rmse_manual_linear": 1.73,
+    "fit_t_lo_ms": -20.0,
+    "fit_t_hi_ms": 424.1,
+    "n_points": 141,
+    "manual_reviewed": true
+  },
+  "普": {
+    "p0": [
+      0.0,
+      0.0
+    ],
+    "p1": [
+      60.2,
+      24.53
+    ],
+    "p2": [
+      412.8,
+      23.75
+    ],
+    "sigma_ms": 12.3,
+    "manual_p0": [
+      0.0,
+      0.0
+    ],
+    "manual_p1": [
+      52.9,
+      23.45
+    ],
+    "manual_p2": [
+      398.9,
+      25.46
+    ],
+    "rmse": 1.778,
+    "rmse_linear": 1.906,
+    "rmse_manual_linear": 2.08,
+    "fit_t_lo_ms": -20.0,
+    "fit_t_hi_ms": 438.9,
+    "n_points": 146,
+    "manual_reviewed": true
+  },
+  "鋭": {
+    "p0": [
+      0.0,
+      0.0
+    ],
+    "p1": [
+      52.8,
+      26.81
+    ],
+    "p2": [
+      477.2,
+      15.38
+    ],
+    "sigma_ms": 8.0,
+    "manual_p0": [
+      0.0,
+      0.0
+    ],
+    "manual_p1": [
+      45.1,
+      27.75
+    ],
+    "manual_p2": [
+      466.9,
+      15.01
+    ],
+    "rmse": 1.873,
+    "rmse_linear": 1.931,
+    "rmse_manual_linear": 2.225,
+    "fit_t_lo_ms": -20.0,
+    "fit_t_hi_ms": 506.9,
+    "n_points": 168,
+    "manual_reviewed": true
+  },
+  "極鋭": {
+    "p0": [
+      0.0,
+      0.0
+    ],
+    "p1": [
+      47.4,
+      32.4
+    ],
+    "p2": [
+      386.8,
+      13.82
+    ],
+    "sigma_ms": 4.9,
+    "manual_p0": [
+      0.0,
+      0.0
+    ],
+    "manual_p1": [
+      38.0,
+      33.62
+    ],
+    "manual_p2": [
+      377.9,
+      13.58
+    ],
+    "rmse": 2.865,
+    "rmse_linear": 2.89,
+    "rmse_manual_linear": 3.319,
+    "fit_t_lo_ms": -20.0,
+    "fit_t_hi_ms": 417.9,
+    "n_points": 139,
+    "manual_reviewed": true
+  }
+}

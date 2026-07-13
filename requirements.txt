@@ -1,0 +1,10 @@
+numpy
+scipy
+pandas
+matplotlib
+scikit-learn
+hmmlearn
+torch
+jupyter
+plotly
+soundfile

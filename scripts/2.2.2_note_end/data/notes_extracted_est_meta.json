@@ -1,0 +1,15 @@
+{
+  "threshold": 100.0,
+  "w_time": 0.03886189819175945,
+  "w_note": 325.61405376362114,
+  "w_updown": 467.9078947813519,
+  "dt_norm_anchor_ms": 150.0,
+  "dt_time_contrib_at_anchor": 130.0,
+  "anchor_w_time": 0.1340157400042114,
+  "rapid_switch_ms": 13.0,
+  "rapid_switch_discount": 0.2,
+  "gap_boost_after_ms": 100.0,
+  "gap_boost_per_ms": 0.75,
+  "file_count": 18,
+  "notes_count": 720
+}
