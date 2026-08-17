@@ -1,0 +1,653 @@
+{
+  "experiment": 2,
+  "subjectId": "S1",
+  "savedAt": "2026-07-30",
+  "results": [
+    {
+      "trial": 1,
+      "id": "a4",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 162,
+      "params": {
+        "truncMs": 510,
+        "exprDb": -6.671
+      },
+      "noteName": "E6",
+      "dur_ms": 922,
+      "groundTruth": "ban",
+      "answer": "nyon",
+      "side": "left",
+      "correct": false
+    },
+    {
+      "trial": 2,
+      "id": "a8",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 231,
+      "params": {
+        "truncMs": 510,
+        "exprDb": -8.336
+      },
+      "noteName": "A5",
+      "dur_ms": 1137,
+      "groundTruth": "ban",
+      "answer": "nyon",
+      "side": "left",
+      "correct": false
+    },
+    {
+      "trial": 3,
+      "id": "d13",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 30,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 21.048
+      },
+      "noteName": "A5",
+      "dur_ms": 1558,
+      "groundTruth": "nyon",
+      "answer": "nyon",
+      "side": "right",
+      "correct": true
+    },
+    {
+      "trial": 4,
+      "id": "d7",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 14,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 8.963
+      },
+      "noteName": "B4",
+      "dur_ms": 996,
+      "groundTruth": "nyon",
+      "answer": "ban",
+      "side": "right",
+      "correct": false
+    },
+    {
+      "trial": 5,
+      "id": "a12",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 264,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 3.064
+      },
+      "noteName": "D5",
+      "dur_ms": 830,
+      "groundTruth": "ban",
+      "answer": "ban",
+      "side": "left",
+      "correct": true
+    },
+    {
+      "trial": 6,
+      "id": "d4",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 7,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 6.762
+      },
+      "noteName": "G4",
+      "dur_ms": 1245,
+      "groundTruth": "nyon",
+      "answer": "ban",
+      "side": "right",
+      "correct": false
+    },
+    {
+      "trial": 7,
+      "id": "a14",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 306,
+      "params": {
+        "truncMs": 510,
+        "exprDb": -8.568
+      },
+      "noteName": "B4",
+      "dur_ms": 961,
+      "groundTruth": "ban",
+      "answer": "ban",
+      "side": "right",
+      "correct": true
+    },
+    {
+      "trial": 8,
+      "id": "a18",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 335,
+      "params": {
+        "truncMs": 510,
+        "exprDb": -9.045
+      },
+      "noteName": "G4",
+      "dur_ms": 1129,
+      "groundTruth": "ban",
+      "answer": "ban",
+      "side": "left",
+      "correct": true
+    },
+    {
+      "trial": 9,
+      "id": "a11",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 262,
+      "params": {
+        "truncMs": 510,
+        "exprDb": -9.007
+      },
+      "noteName": "D5",
+      "dur_ms": 1042,
+      "groundTruth": "ban",
+      "answer": "nyon",
+      "side": "left",
+      "correct": false
+    },
+    {
+      "trial": 10,
+      "id": "a3",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 113,
+      "params": {
+        "truncMs": 510,
+        "exprDb": -1.624
+      },
+      "noteName": "E6",
+      "dur_ms": 914,
+      "groundTruth": "ban",
+      "answer": "nyon",
+      "side": "right",
+      "correct": false
+    },
+    {
+      "trial": 11,
+      "id": "a19",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 337,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 1.944
+      },
+      "noteName": "G4",
+      "dur_ms": 967,
+      "groundTruth": "ban",
+      "answer": "ban",
+      "side": "right",
+      "correct": true
+    },
+    {
+      "trial": 12,
+      "id": "d2",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 2,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 9.041
+      },
+      "noteName": "G4",
+      "dur_ms": 1078,
+      "groundTruth": "nyon",
+      "answer": "ban",
+      "side": "right",
+      "correct": false
+    },
+    {
+      "trial": 13,
+      "id": "d10",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 16,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 9.804
+      },
+      "noteName": "D5",
+      "dur_ms": 1318,
+      "groundTruth": "nyon",
+      "answer": "nyon",
+      "side": "left",
+      "correct": true
+    },
+    {
+      "trial": 14,
+      "id": "a6",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 219,
+      "params": {
+        "truncMs": 510,
+        "exprDb": -4.176
+      },
+      "noteName": "A5",
+      "dur_ms": 891,
+      "groundTruth": "ban",
+      "answer": "nyon",
+      "side": "left",
+      "correct": false
+    },
+    {
+      "trial": 15,
+      "id": "a5",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 201,
+      "params": {
+        "truncMs": 510,
+        "exprDb": -6.624
+      },
+      "noteName": "A5",
+      "dur_ms": 1207,
+      "groundTruth": "ban",
+      "answer": "nyon",
+      "side": "left",
+      "correct": false
+    },
+    {
+      "trial": 16,
+      "id": "a15",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 314,
+      "params": {
+        "truncMs": 510,
+        "exprDb": -0.653
+      },
+      "noteName": "B4",
+      "dur_ms": 510,
+      "groundTruth": "ban",
+      "answer": "nyon",
+      "side": "left",
+      "correct": false
+    },
+    {
+      "trial": 17,
+      "id": "d16",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 36,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 4.883
+      },
+      "noteName": "A5",
+      "dur_ms": 1210,
+      "groundTruth": "nyon",
+      "answer": "nyon",
+      "side": "left",
+      "correct": true
+    },
+    {
+      "trial": 18,
+      "id": "a17",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 330,
+      "params": {
+        "truncMs": 510,
+        "exprDb": -7.344
+      },
+      "noteName": "G4",
+      "dur_ms": 1081,
+      "groundTruth": "ban",
+      "answer": "ban",
+      "side": "left",
+      "correct": true
+    },
+    {
+      "trial": 19,
+      "id": "a2",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 99,
+      "params": {
+        "truncMs": 510,
+        "exprDb": -2.917
+      },
+      "noteName": "E6",
+      "dur_ms": 1088,
+      "groundTruth": "ban",
+      "answer": "nyon",
+      "side": "right",
+      "correct": false
+    },
+    {
+      "trial": 20,
+      "id": "d14",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 32,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 14.693
+      },
+      "noteName": "A5",
+      "dur_ms": 1430,
+      "groundTruth": "nyon",
+      "answer": "nyon",
+      "side": "left",
+      "correct": true
+    },
+    {
+      "trial": 21,
+      "id": "d12",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 25,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 17.717
+      },
+      "noteName": "D5",
+      "dur_ms": 1480,
+      "groundTruth": "nyon",
+      "answer": "nyon",
+      "side": "right",
+      "correct": true
+    },
+    {
+      "trial": 22,
+      "id": "a13",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 279,
+      "params": {
+        "truncMs": 510,
+        "exprDb": -0.838
+      },
+      "noteName": "B4",
+      "dur_ms": 1289,
+      "groundTruth": "ban",
+      "answer": "nyon",
+      "side": "right",
+      "correct": false
+    },
+    {
+      "trial": 23,
+      "id": "d18",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 47,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 5.88
+      },
+      "noteName": "E6",
+      "dur_ms": 1178,
+      "groundTruth": "nyon",
+      "answer": "nyon",
+      "side": "left",
+      "correct": true
+    },
+    {
+      "trial": 24,
+      "id": "d1",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 4,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 7.659
+      },
+      "noteName": "G4",
+      "dur_ms": 1000,
+      "groundTruth": "nyon",
+      "answer": "ban",
+      "side": "right",
+      "correct": false
+    },
+    {
+      "trial": 25,
+      "id": "d11",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 27,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 18.723
+      },
+      "noteName": "D5",
+      "dur_ms": 1213,
+      "groundTruth": "nyon",
+      "answer": "nyon",
+      "side": "left",
+      "correct": true
+    },
+    {
+      "trial": 26,
+      "id": "a1",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 66,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 0.321
+      },
+      "noteName": "E6",
+      "dur_ms": 807,
+      "groundTruth": "ban",
+      "answer": "nyon",
+      "side": "right",
+      "correct": false
+    },
+    {
+      "trial": 27,
+      "id": "d5",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 13,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 3.639
+      },
+      "noteName": "B4",
+      "dur_ms": 1323,
+      "groundTruth": "nyon",
+      "answer": "ban",
+      "side": "right",
+      "correct": false
+    },
+    {
+      "trial": 28,
+      "id": "a20",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 336,
+      "params": {
+        "truncMs": 510,
+        "exprDb": -6.924
+      },
+      "noteName": "G4",
+      "dur_ms": 661,
+      "groundTruth": "ban",
+      "answer": "ban",
+      "side": "left",
+      "correct": true
+    },
+    {
+      "trial": 29,
+      "id": "d20",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 50,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 5.268
+      },
+      "noteName": "E6",
+      "dur_ms": 1354,
+      "groundTruth": "nyon",
+      "answer": "nyon",
+      "side": "left",
+      "correct": true
+    },
+    {
+      "trial": 30,
+      "id": "d8",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 15,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 7.865
+      },
+      "noteName": "B4",
+      "dur_ms": 1169,
+      "groundTruth": "nyon",
+      "answer": "ban",
+      "side": "left",
+      "correct": false
+    },
+    {
+      "trial": 31,
+      "id": "d17",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 43,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 3.784
+      },
+      "noteName": "E6",
+      "dur_ms": 1144,
+      "groundTruth": "nyon",
+      "answer": "nyon",
+      "side": "right",
+      "correct": true
+    },
+    {
+      "trial": 32,
+      "id": "a10",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 258,
+      "params": {
+        "truncMs": 510,
+        "exprDb": -9.029
+      },
+      "noteName": "D5",
+      "dur_ms": 1081,
+      "groundTruth": "ban",
+      "answer": "nyon",
+      "side": "right",
+      "correct": false
+    },
+    {
+      "trial": 33,
+      "id": "a16",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 324,
+      "params": {
+        "truncMs": 510,
+        "exprDb": -8.065
+      },
+      "noteName": "B4",
+      "dur_ms": 961,
+      "groundTruth": "ban",
+      "answer": "ban",
+      "side": "left",
+      "correct": true
+    },
+    {
+      "trial": 34,
+      "id": "d19",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 48,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 6.012
+      },
+      "noteName": "E6",
+      "dur_ms": 1150,
+      "groundTruth": "nyon",
+      "answer": "nyon",
+      "side": "right",
+      "correct": true
+    },
+    {
+      "trial": 35,
+      "id": "d9",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 17,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 12.822
+      },
+      "noteName": "D5",
+      "dur_ms": 1416,
+      "groundTruth": "nyon",
+      "answer": "nyon",
+      "side": "left",
+      "correct": true
+    },
+    {
+      "trial": 36,
+      "id": "d6",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 11,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 5.947
+      },
+      "noteName": "B4",
+      "dur_ms": 1203,
+      "groundTruth": "nyon",
+      "answer": "ban",
+      "side": "left",
+      "correct": false
+    },
+    {
+      "trial": 37,
+      "id": "d3",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 8,
+      "params": {
+        "truncMs": 510,
+        "exprDb": 17.126
+      },
+      "noteName": "G4",
+      "dur_ms": 1188,
+      "groundTruth": "nyon",
+      "answer": "ban",
+      "side": "right",
+      "correct": false
+    },
+    {
+      "trial": 38,
+      "id": "a9",
+      "file": null,
+      "log": "telemetry_20260730_135356.csv",
+      "index": 245,
+      "params": {
+        "truncMs": 510,
+        "exprDb": -8.897
+      },
+      "noteName": "D5",
+      "dur_ms": 1040,
+      "groundTruth": "ban",
+      "answer": "nyon",
+      "side": "right",
+      "correct": false
+    }
+  ]
+}

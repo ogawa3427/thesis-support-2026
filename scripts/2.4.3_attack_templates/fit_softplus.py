@@ -358,7 +358,7 @@ def plot_softplus_overlay(
     ax.axhline(0, color="#aaa", ls=":", lw=0.7, alpha=0.5)
     ax.set_xlabel("time from onset [ms]")
     ax.set_ylabel("dB (onset=0)")
-    ax.set_title("Softplus attack templates (5 classes, 01+11 merged)")
+    ax.set_title("Softplus attack templates (5 classes)")
     ax.legend(loc="lower right", fontsize=9)
     ax.grid(True, alpha=0.25)
     fig.tight_layout()

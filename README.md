@@ -22,6 +22,10 @@ data/
                           `scripts/export_krr_model.py` で再生成可)
   synth_calibration/    MIDI 音源(SAM2695)の出力較正データ
     expr_db_sweep.json    expr(CC#11) 0-127 の出力 dB スイープ(処理済み。生録音 WAV は非同梱)
+  listening_experiment/  3.3.1 アタック思念の伝送を検証する聴取実験(2AFC。私有 `projects/boubaKiki/`)
+    stimuli_log/           刺激の出所となる演奏テレメトリ(本デバイス演奏。生ログ CSV + index→刺激id 対応)
+    manifest/              刺激定義(manifest1.json=40刺激、manifest2.json=切詰め+音量正規化した19ペア38刺激)
+    results/               被験者回答ログ(exp{1,2}_S{n}.json。subjectId は S1/S2 に匿名化、savedAt は日付のみ)
 scripts/
   pipeline.py ほか   節をまたいで使う共通モジュール(前処理・ノート分割など)
   <節番号_用途>/     その節の集計・分析スクリプト
@@ -302,8 +306,12 @@ $$\mathrm{out}(t) = \mathrm{center}(t) + \mathrm{dev}(t),\quad
 - `scripts/2.5.3B_attack_volume_scaling/attack_volume_scaling.ipynb` — 検証283ノートを合成。
   弓速 LPF は全域1本・因果版。出力: `attack_scaling_summary.json`、`validation_hist.png`、
   `attack_scaling_gallery.png`（新=グリッド偏差 赤 / 旧=プール偏差 橙破線 / center テンプレ 青）。
-  再現値: クランプ残差 median −0.003dB/max 3.2dB。グリッド偏差 vs 旧プール偏差の差はノート平均
-  ~2dB（全クラス拮抗・個別最大10dB、弓速 $p$ が極端なノートで顕在化）。
+  再現値（**2026-07-26 更新**、283ノート）: クランプ残差 median −0.000dB/max 2.3dB。
+  グリッド偏差 vs 旧プール偏差の差はノート平均 1.58dB（dull 1.64 / normal 1.38 / sharp 1.93、
+  弓速 $p$ が極端なノートで顕在化）。$t_{\mathrm{sw}}$ は 110/262/300/106/169 ms（$i=-1$〜$+1$）。
+  旧記載（median −0.003dB / max 3.2dB / ノート平均 ~2dB / $t_{\mathrm{sw}}$ 133/294/300/69/152 ms）は
+  **2026-07-10 の y0 床カット前**の値。カットで $d_{50}$ が 26.93→25.91 dB（n=194→189）へ動いた分だけ
+  $t_{\mathrm{sw}}$ の交点・クランプ残差・プール偏差が変わったもので、合成式・テンプレートは不変。
   確信度ランプ $w(t)$ の検討経緯は `docs/20260708-attack-volume-additive.md`。
   `scripts/2.5.3B_attack_volume_scaling/` を作業ディレクトリとしてそのまま実行できる
   （先に 2.5.2 の volume_timegrid.ipynb を実行して npz を用意すること）。
@@ -330,6 +338,139 @@ MIDI 音源 SAM2695 の指令 expr（CC#11）と出力音量 dB の対応を較�
   → 再基準化 `dB_ref=39.30·log10(expr)−24.47`（本文と一致）。
   `scripts/2.7.2_expr_db/` を作業ディレクトリとしてそのまま実行できる。soundfile/scipy 依存を追加
   （requirements.txt）。
+
+## 4_note_traces — 検証データ全ノートの中間表現トレース（節横断・検証用）
+
+検証283ノートの **1ノート＝1枚の PNG** に、パイプライン全段の中間表現を上から順に並べて書き出す。
+段ごとの図（2.5.1 / 2.5.2 / 2.5.3B …）は本文の主張ごとに切り出されているため「あるノートで各段が
+実際どう動いたか」を通しで見る手段が無い。そこを埋めるための検証用ビュー（本文の図には未使用）。
+
+- パネル構成（上から）:
+  1. **弓速** — パルス由来の生値 $1000/\Delta t$（1パルス1点）と因果LPF後（win=5）
+  2. **$\hat\imath_A$** — KRR のプレフィックス推定（生スコアと因果LPF後 win=10、ノート末尾値を破線）
+  3. **音量パーセンタイル $p(t)$** — 2.5.1 の $(i,t)$ 弓速グリッド由来
+  4. **dB** — アタックテンプレート center（$t_{\mathrm{sw}}$ クランプ）/ $p$ から導いた音量
+     $\mathrm{vol}(p,\hat\imath,t)$ と中央値 $\mathrm{vol}(0.5,\hat\imath,t)$（差が dev）/ 最終指令
+     $\mathrm{out}=\mathrm{center}+\mathrm{dev}$
+- 合成ロジック・パラメータは **2.5.3B と同一**（同じ上流出力・同じ因果LPF・同じ $t_{\mathrm{sw}}$ クランプ）。
+  差分は「検証統計を出さず、全ノートの系列を保持して1ノート1枚で書き出す」点だけ。
+- 使用データ: `data/device_performance/validation_dataset/`（`*.anno.json` 付き検証=283ノート）
+- 上流出力: 2.4.3 `softplus_fits.json`、2.5.1 `bow_speed_timegrid_5class.npz`、
+  2.5.2B `volume_timegrid_5class.npz`、2.5.3 `percentile_mapping.json`、KRR モデル
+- `scripts/4_note_traces/note_traces.ipynb` — 出力: `output/notes/<take>__n<idx>_<gt>.png`（283枚・約52MB。
+  `scripts/*/output/` は `.gitignore` 対象なので再実行で生成する）、`output/notes_index.json`（ノート一覧＝
+  take・note_idx・GTラベル・$\hat\imath$・$t_{\mathrm{sw}}$・長さ・パルス数・$p$中央値・out の min/max）、
+  `output/notes_contact_sheet.png`（4段目だけを $\hat\imath$ 昇順に並べた一覧図）。
+  `scripts/4_note_traces/` を作業ディレクトリとしてそのまま実行できる（全283枚で約70秒）。
+
+## 3.3_experiment — アタック思念の伝送を検証する聴取実験（2AFC）の集計
+
+本文 3.3.1 の聴取実験の回答ログを集計する。被験者は本システムの事前知識を持たない2名
+（`S1`/`S2`、匿名化済み）、偶然水準は1刺激あたり50%、検定は正確二項検定（両側）。
+
+- 使用データ: `data/listening_experiment/`（`manifest/` 刺激定義・`results/` 回答ログ・
+  `stimuli_log/` 刺激の出所となる演奏テレメトリ）
+- `scripts/3.3_experiment/listening_2afc.py` — 集計プリミティブ（正確二項検定・Cohen の κ・
+  音高別クロス集計・混同行列）。scipy 非依存で `math.comb` により二項検定を自前実装している。
+  `confusion_latex()` は本文用の `tabular` を組み立てる（本文の表の数字を手打ちしないため）。
+- `scripts/3.3_experiment/listening_2afc.ipynb` — 出力: `output/listening_2afc.json`、
+  `output/nyon_rate_by_pitch.{pdf,png}`、`output/listening_confusion.{pdf,png}`（混同行列を
+  条件I/IIで横並び）、`output/listening_confusion_by_pitch.{pdf,png}`（音高別の混同行列5枚）、
+  および本文 `tab:listening-confusion` に貼る LaTeX
+  （セル出力として print）。`scripts/3.3_experiment/` を作業ディレクトリとしてそのまま実行できる。
+
+**クラスと図形の対応**（本文 fig:boova-kiki）。図形は「演奏のイメージ」であって鋭/鈍という語では
+ないため、クラス名は識別子でしかない。
+
+| manifest の id | クラス | 図形 | 演奏のイメージ |
+|---|---|---|---|
+| `a*` | `ban`（バーン・鋭） | 丸い方 | 最初からガンガン音が出ている |
+| `d*` | `nyon`（ニョーン・鈍） | 尖った方 | ニューーンと音が大きくなる |
+
+実験実装時の暫定クラス名は `bouba`/`kiki` だったが、語の一般的な連想（bouba=丸い / kiki=尖った）と
+本実験の図形の対応が逆で紛らわしいため、公開版・本文とも音のイメージをそのまま表す
+`nyon`/`ban` を正典とする。生ログから公開版への匿名化・置換は私有側
+`projects/boubaKiki/export_public.py` が行う（キーを ASCII にするのは `attack_template.py` と同じ理由）。
+
+再現値:
+
+- **正答率は全条件で偶然水準**。全体 78/156 = 50.0%（$p=1.00$）。被験者・実験別でも
+  47.4〜55.3%、いずれも $p>0.6$。＝**アタック思念の伝送は本実験では検出できなかった**。
+- **混同行列の4セルはほぼ等分**。exp1 は (GT nyon → nyon 21 / ban 19), (GT ban → nyon 22 /
+  ban 18)、exp2 は (19/19), (18/20)。片方の図形に偏った反応バイアスの結果として
+  たまたま50%になったのではなく、回答が正解ラベルと単に無関係である。
+- **回答は音高でほぼ決定**。nyon（尖った図形）回答率は
+  G4 0% → B4 25%/12% → D5 50% → A5 94%/92% → E6 100% と単調（exp1/exp2）。
+  各音高の GT 配分は 8:8 で均等なので刺激の偏りではない。exp1 と exp2 でこの曲線が
+  ほぼ完全に重なる（`nyon_rate_by_pitch.png`）＝ exp2 の音量正規化は音高効果を動かさない
+  ＝**ラウドネスの交絡ではなく音高そのものが手がかり**。
+- **被験者間一致は有意**。exp1 $\kappa=0.409$（27/40, $p=0.0062$）、exp2 $\kappa=0.551$
+  （29/38, $p=0.0005$）。2名は偶然に答えていたのではなく、同じ手がかり（音高）を一貫して使っていた。
+- **音高を統制しても GT 効果は出ない**。音高別の正答率は 43.8〜56.2% で全て $p>0.59$。
+  中間の B4+D5+A5 に絞っても 46/92 = 50.0%。
+  なお G4/E6 の 50.0% は**測定不能**を意味する。G4 は32試行すべてバーン、E6 は32試行すべて
+  ニョーンと回答が一定で、正解ラベルが 16:16 均等配分である以上、回答が一定なら正答率は
+  刺激側の配分だけで機械的に 50% になる。この 50% は伝送の有無どちらの仮説とも矛盾せず、
+  情報を持たない（床効果・天井効果）。`listening_confusion_by_pitch.png` で列が片方に
+  全部寄る形として確認できる。
+- **exp2 の `exprDb` は独立変数として使えない**。単一閾値で GT を 100% 分離できる
+  （nyon の最小 +3.639 dB > ban の最大 +3.064 dB）設計値であり、正答との相関は
+  「音量補正量が GT を予言している」という設計上の副産物にすぎない。
+
+## 3.3.2_sound_compare — 4条件録音の音量ダイナミクス比較
+
+本文 3.3.2「アタック思念ベクトルの印象への関与」の4条件録音を比較する。
+
+- 使用データ: `data/audio/`
+  - `01_human_performance.wav` — URMP の6秒カット（同ディレクトリの
+    `AuSep_1_vn_01_Jupiter_[cut_6sec].wav` と同一ファイル）
+  - `02_full_system.wav` / `03_center_fixed_intention0.wav` / `04_onoff_only.wav` —
+    **同一のテレメトリ（`telemetry_30260730_181332_up2_all`）を再生して条件だけ切り替えた録音**。
+    元ファイル名は `_raw_audio/{full,i0,NOi}_rec_*.wav` で、公開版とバイト一致。
+    演奏の違いを含まない真のアブレーションになっている。
+- `scripts/3.3.2_sound_compare/audio_dynamics.py` — 出力: 診断値
+  `output/audio_dynamics.json`（標準出力にも表示）と、各録音の最大値を個別に 0 dB へ揃えた
+  10 ms RMS 包絡の4段図 `output/peak_normalized_envelopes.{png,pdf}`。研究リポジトリ内で
+  実行した場合は、本文参照用PDFを `writing/figures/peak_normalized_envelopes.pdf` にも出力する。
+
+**測定の注意**（本文にも書いた）:
+
+- この録音は暗騒音が **−49 dBFS 前後**と高い。素の RMS 包絡に percentile を掛けると
+  レベルの低い条件ほど暗騒音に底上げされて起伏が過小に出るので、**フレーム電力から
+  暗騒音電力を引いてから dB 化**する。この処理の有無で条件Bの P90−P10 は 20.0 → 19.6 dB、
+  条件Aは 15.8 → 10.2 dB と動く（＝A のような低 S/N の条件ほど素の値は当てにならない）。
+- **条件Cはこの録音では評価できない**。ピーク −39.1 dBFS に対し暗騒音 −49.4 dBFS で、
+  測れる範囲が 10.3 dB しかなく、条件Bの起伏（19.6 dB）より狭い。「テンプレート単体では
+  起伏が出ない」という切り分けの根拠には使えない。**出力レベルを揃えた再収録が必要**。
+- 条件B・C・D は最静フレームのスペクトル（暗騒音の色）がコサイン類似度 0.88〜0.99 で一致
+  ＝同一録音系・同一ゲイン。よってこの3条件間ではレベルの比較も成立する（A は 0.19〜0.24 で別系）。
+- 窓長 10/20/50/100 ms で B は 19.9/19.6/17.8/15.4 dB と安定。A は 11.3/10.2/10.2/8.2 dB と
+  窓長依存が大きく、B との直接比較には耐えない。
+
+本文では percentile の数値表を用いず、ピーク正規化包絡の形状を定性的に比較する。
+P90−P10などの数値は録音条件と暗騒音の影響が大きいため、JSONに診断値として残すにとどめる。
+
+## scripts 直下の共通モジュール
+
+各 notebook が `sys.path` に `scripts/` を通して import する共通コード。
+
+| モジュール | 役割 |
+|---|---|
+| `pipeline.py` | CSV → m_events → ノート分割 → HMM/SVM スコアリング → gs7 出力 |
+| `data_utils.py` | CSV の前処理プリミティブ（時刻正規化・mk 分割・鍵盤番号変換） |
+| `attack_reg.py` | アタック鋭さ $\hat\imath_A$ の回帰（KRR/Ridge）バンドル |
+| `attack_template.py` | **2.4.3 `softplus_fits.json` のローダ**（下記） |
+| `harmonic_comb.py` / `tone_table.py` / `transition_cache_utils.py` | 倍音コーム抽出・音高テーブル・遷移キャッシュ |
+
+- `attack_template.py` — **2026-07-26 追加**。2.4.3 `fit_softplus.py` はクラス名を図と同じ
+  表示用の日本語（極鈍/鈍/普/鋭/極鋭）で `softplus_fits.json` に書き出すが、下流
+  （2.5.3B / 2.7.3 / 4_note_traces）は $\hat\imath_A$ ノード順の ASCII キー（pD/D/S/A/pA、
+  `two_lines.json` 由来）で引く。この食い違いで 2.5.3B が同梱 JSON に対し `KeyError: 'pD'` で
+  落ちていたため、**読み込みとキー正規化をこのモジュール1本へ集約**した。
+  `at.load_softplus_fits(path)` はどちらのキー体系の JSON も ASCII キーへ揃えて返し、
+  5クラスが揃わなければ即エラーにする。2.4.3 の出力形式（＝同梱済み成果物）は変更していない。
+  softplus 曲線の式は各 notebook 側に残してある（本文の再現物としてその場で式を確認できるように）。
+  なお 2.6.1 は `data/real_violin/annotations/two_lines.json`（元から ASCII キー）を読むため無関係。
 
 ## リポジトリに含めないもの
 

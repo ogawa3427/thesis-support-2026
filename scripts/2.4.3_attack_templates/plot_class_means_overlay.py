@@ -67,7 +67,7 @@ def plot_class_means_overlay(
     ax.set_xlim(-150.0, x_hi_ms)
     ax.set_xlabel("time from onset [ms]")
     ax.set_ylabel("dB (onset=0)")
-    ax.set_title("Class-mean attack curves overlay (極鈍→極鋭, bow-change 01+11 merged)")
+    ax.set_title("Class-mean attack curves overlay (極鈍→極鋭)")
     ax.legend(loc="lower right", fontsize=9)
     ax.grid(True, alpha=0.25)
     fig.tight_layout()

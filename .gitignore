@@ -10,6 +10,9 @@ data/real_violin/MOSA/
 # 注: data/real_violin/cache/collected.npz は MOSA 非同梱の代替として同梱する方針
 # （MAPPING.md）のため ignore しない
 
+# 生録音（長い名前の元ファイル）
+_raw_audio/
+
 # 各スクリプトの出力は原則非同梱（notebook 再実行で生成）
 scripts/*/output/
 
